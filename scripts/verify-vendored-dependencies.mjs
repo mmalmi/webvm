@@ -40,11 +40,11 @@ const APPROVED_PACKAGES = [
 	},
 	{
 		name: 'nostr-pubsub',
-		version: '0.5.32',
-		path: 'vendor/nostr-pubsub-0.5.32.tgz',
-		url: 'https://github.com/mmalmi/nostr-pubsub/releases/download/nostr-pubsub-ts-v0.5.32/nostr-pubsub-0.5.32.tgz',
-		sha256: '5b8b6a06e6ff51629afd434b3964d69474182bc7f6c9150ead404fa529c6f1ab',
-		sha512: 'r4atGsees6cb2XOynyzN8/RzkiHmitRrsek3+J6WQ5zBAC8owa6krzgR0Vd3F7UUf7MRvyVh0to0/+eTmRi8+Q==',
+		version: '0.5.38',
+		path: 'vendor/nostr-pubsub-0.5.38.tgz',
+		url: 'https://github.com/mmalmi/nostr-pubsub/releases/download/nostr-pubsub-ts-v0.5.38/nostr-pubsub-0.5.38.tgz',
+		sha256: 'aa5e38ef6254f1cdf5e0fb336e6cf251fc00f8e1b8ef2db97acc9783fd10dc5d',
+		sha512: 'RfArNarYpySaZc43SCPmxlRNl4gybHd49iYWxe+y+9mJx7iR+URlh4Tc6iuff4eKJzhe174EH0p/wTiEXGYvrw==',
 	},
 ];
 const APPROVED_REMOTE_PACKAGES = [
