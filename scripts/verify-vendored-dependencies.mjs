@@ -40,21 +40,21 @@ const APPROVED_PACKAGES = [
 	},
 	{
 		name: 'nostr-pubsub',
-		version: '0.5.39',
-		path: 'vendor/nostr-pubsub-0.5.39.tgz',
-		url: 'https://github.com/mmalmi/nostr-pubsub/releases/download/nostr-pubsub-ts-v0.5.39/nostr-pubsub-0.5.39.tgz',
-		sha256: 'b8ca60aefc04c9bb662ef26b0d757ebfa260566ebdc7e07e7d41d2abda39e135',
-		sha512: 'KceAz5NAizGxT6I6uD7+GYA4Dca8y0IqBZ9wF58IqHHE4p/m6pd24CEa9r32y3JP4MZspHz0yJwSRzpn8fgZAA==',
+		version: '0.5.40',
+		path: 'vendor/nostr-pubsub-0.5.40.tgz',
+		url: 'https://github.com/mmalmi/nostr-pubsub/releases/download/nostr-pubsub-ts-v0.5.40/nostr-pubsub-0.5.40.tgz',
+		sha256: '4cb8ed3ec97313a4cf4e9adaaa50695b3a74579ab49102e678e4046709b6cc67',
+		sha512: 'nDvUCBEXacZRzM9lAEbK9Ofu03NQGAzuM4+IklXrUsvxJy8qv7vIwEDac9PbXxSjxwFuaXXwWJWYe6r4ltpO2g==',
 	},
 ];
 const APPROVED_REMOTE_PACKAGES = [
 	{
 		name: '@fips/tcp',
-		version: '0.2.5',
-		asset: 'fips-tcp-0.2.5.tgz',
-		url: 'https://github.com/mmalmi/fips-tcp/releases/download/fips-tcp-ts-v0.2.5/fips-tcp-0.2.5.tgz',
-		sha256: '23f99a7ce7cf29b36f86edb8c8d213836dd05f7dceb55b25f177ed254332f210',
-		sha512: 'HxpRbTZ6sockyD/SonLhPow+vjb0R0bGY57fOf27k2D5gVfyAGmvMV6TvmF1NzxMJLmEgB1uZ5BHT3pKM86jfw==',
+		version: '0.2.6',
+		asset: 'fips-tcp-0.2.6.tgz',
+		url: 'https://github.com/mmalmi/fips-tcp/releases/download/fips-tcp-ts-v0.2.6/fips-tcp-0.2.6.tgz',
+		sha256: '1945546264027dce605aaff4ff5cb535a56b847af263f90119d8cf691fa1b8d7',
+		sha512: 'lXQHNwTZEyXGYWqzRlNyKpb2UgNWJOon6HljbY1F1Ey49Q9IoE/kdF84gaTkrCpMPS8M/A6y5FTaFPOLl60+bw==',
 	},
 ];
 
