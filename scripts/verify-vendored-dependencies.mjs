@@ -50,11 +50,11 @@ const APPROVED_PACKAGES = [
 const APPROVED_REMOTE_PACKAGES = [
 	{
 		name: '@fips/tcp',
-		version: '0.2.6',
-		asset: 'fips-tcp-0.2.6.tgz',
-		url: 'https://github.com/mmalmi/fips-tcp/releases/download/fips-tcp-ts-v0.2.6/fips-tcp-0.2.6.tgz',
-		sha256: '1945546264027dce605aaff4ff5cb535a56b847af263f90119d8cf691fa1b8d7',
-		sha512: 'lXQHNwTZEyXGYWqzRlNyKpb2UgNWJOon6HljbY1F1Ey49Q9IoE/kdF84gaTkrCpMPS8M/A6y5FTaFPOLl60+bw==',
+		version: '0.2.9',
+		asset: 'fips-tcp-0.2.9.tgz',
+		url: 'https://github.com/mmalmi/fips-tcp/releases/download/fips-tcp-ts-v0.2.9/fips-tcp-0.2.9.tgz',
+		sha256: '3f1f7928f5280ee0e0798015055d8be59aecf9efe14b7f592c9677cb7fab5488',
+		sha512: 'Nw4UVlH20mUXZSN0I5YcilDMA3zaYKx+etTx0+RNm1xCiwlFKnbP0yfqd4eygZWhxbQj1TFC5nFhS6xsMJ2N/w==',
 	},
 ];
 
