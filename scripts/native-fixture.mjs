@@ -33,11 +33,14 @@ export function nativeDockerImage(env = process.env) {
 
 export function nativeCommand(binary, args, env = process.env) {
 	const executor = env.NVPN_WEBVM_NATIVE_EXECUTOR?.trim();
-	if (executor) {
-		return [
-			regularFile(executor, 'NVPN_WEBVM_NATIVE_EXECUTOR', { executable: true }),
-			[binary, ...args],
-		];
+	return executor
+		? [regularFile(executor, 'NVPN_WEBVM_NATIVE_EXECUTOR', { executable: true }), [binary, ...args]]
+		: [binary, args];
+}
+
+function nativeVersionCommand(binary, args, env = process.env) {
+	if (env.NVPN_WEBVM_NATIVE_EXECUTOR?.trim()) {
+		return nativeCommand(binary, args, env);
 	}
 	const dockerImage = nativeDockerImage(env);
 	if (dockerImage) {
@@ -165,7 +168,7 @@ export function inspectNativeFixture(env = process.env) {
 	if (fipsCore.version !== expectedFipsVersion || fipsEndpoint.version !== expectedFipsVersion) {
 		throw new Error('Native Cargo.lock does not resolve the expected FIPS release');
 	}
-	const nvpnVersion = run(...nativeCommand(binary, ['--version'], env))
+	const nvpnVersion = run(...nativeVersionCommand(binary, ['--version'], env))
 		.match(/^nvpn\s+([^\s]+)$/u)?.[1];
 	if (nvpnVersion !== workspaceVersion) {
 		throw new Error(`nVPN binary is ${nvpnVersion || 'unknown'}, expected ${workspaceVersion}`);
