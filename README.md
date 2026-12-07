@@ -62,7 +62,9 @@ NVPN_WEBVM_FIPS_VERSION=<pinned-fips-version> \
 On macOS, `NVPN_WEBVM_EXIT_ADMIN_EXCLUSIVE=1` briefly boots out the standard
 nVPN LaunchDaemon while the ordinary join helper owns the same admin identity.
 The test restores the daemon immediately afterward and attempts restoration
-again during cleanup.
+again during cleanup. To run the standalone pairing gate on macOS (or Linux)
+without touching any host daemon, point `NVPN_WEBVM_NVPN_BIN` at a matching
+Linux `nvpn` binary and set `NVPN_WEBVM_DOCKER_IMAGE=alpine:3.21`.
 
 Set `NVPN_WEBVM_E2E_BASE_URL=https://webvm.iris.to` to run the same acceptance
 test against the deployed WebVM instead of the local preview.

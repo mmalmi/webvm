@@ -109,6 +109,24 @@ test('native gate attests an explicit clean public source and registry FIPS rele
 			assert.equal(remoteFacts.nvpnSha256, facts.nvpnSha256);
 			assert.equal(remoteFacts.nvpnVersion, facts.nvpnVersion);
 			assert.deepEqual(readFileSync(argumentsFile, 'utf8').trim().split('\n'), [facts.binary, '--version']);
+
+			const docker = path.join(execution, 'docker');
+			const dockerArgsFile = path.join(execution, 'docker-arguments');
+			writeFileSync(docker, `#!/bin/sh\nprintf '%s\\n' "$@" > '${dockerArgsFile}'\nprintf 'nvpn 4.0.94\\n'\n`);
+			chmodSync(docker, 0o755);
+			const dockerFacts = inspectNativeFixture({
+				...env,
+				DOCKER: docker,
+				NVPN_WEBVM_DOCKER_IMAGE: 'alpine:3.21',
+			});
+			assert.equal(dockerFacts.nvpnSha256, facts.nvpnSha256);
+			assert.equal(dockerFacts.nvpnVersion, facts.nvpnVersion);
+			assert.deepEqual(readFileSync(dockerArgsFile, 'utf8').trim().split('\n'), [
+				'run', '--rm',
+				'-v', `${facts.binary}:/usr/local/bin/nvpn:ro`,
+				'alpine:3.21',
+				'/usr/local/bin/nvpn', '--version',
+			]);
 		} finally {
 			rmSync(execution, { recursive: true, force: true });
 		}

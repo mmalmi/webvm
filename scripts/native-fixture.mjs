@@ -27,11 +27,32 @@ function regularFile(value, name, { executable = false } = {}) {
 	return realpathSync(file);
 }
 
+export function nativeDockerImage(env = process.env) {
+	return env.NVPN_WEBVM_DOCKER_IMAGE?.trim() || '';
+}
+
 export function nativeCommand(binary, args, env = process.env) {
 	const executor = env.NVPN_WEBVM_NATIVE_EXECUTOR?.trim();
-	return executor
-		? [regularFile(executor, 'NVPN_WEBVM_NATIVE_EXECUTOR', { executable: true }), [binary, ...args]]
-		: [binary, args];
+	if (executor) {
+		return [
+			regularFile(executor, 'NVPN_WEBVM_NATIVE_EXECUTOR', { executable: true }),
+			[binary, ...args],
+		];
+	}
+	const dockerImage = nativeDockerImage(env);
+	if (dockerImage) {
+		return [
+			env.DOCKER?.trim() || 'docker',
+			[
+				'run', '--rm',
+				'-v', `${binary}:/usr/local/bin/nvpn:ro`,
+				dockerImage,
+				'/usr/local/bin/nvpn',
+				...args,
+			],
+		];
+	}
+	return [binary, args];
 }
 
 function section(source, name) {
