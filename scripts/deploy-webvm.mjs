@@ -71,7 +71,6 @@ function configFor(options) {
 		assets: {
 			directory: 'build',
 			binding: 'ASSETS',
-			run_worker_first: true,
 		},
 	};
 }
